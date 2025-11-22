@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react'
 
 function useFetch(initialUrl) {
-      const [data, setData] = useState([]);
+      const [data, setData] = useState(null);
       const [isLoading, setIsLoading] = useState(false);
       const [url, setUrl] = useState(initialUrl);
       const [error, setError] = useState(null);
