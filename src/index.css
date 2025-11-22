@@ -1,4 +1,8 @@
 @import "tailwindcss";
+/* MINIMAL THEME*/
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+@import "flowbite/src/themes/minimal";
+@custom-variant dark (&:where(.dark, .dark *));
 @theme {
   --color-primary-100: oklch(0.9051 0.039 89.1);
   --color-primary-200: oklch(0.8589 0.0603 91.46);
@@ -12,6 +16,3 @@
   --color-primary-950: oklch(0.5997 0.0961 89.28);
 }
 
-/* MINIMAL THEME*/
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
-@import "flowbite/src/themes/minimal";

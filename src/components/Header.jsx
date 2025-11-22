@@ -1,11 +1,24 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Logo from "../assets/logo.png";
 function Header() {
   const [show, setShow] = useState(false);
   const handleToggle = () => setShow(!show);
+
+  const [darkMode, setDarkMode] = useState(JSON.parse(localStorage.getItem("darkMode")) || false);
+  const handleDarkModeToggle = () => setDarkMode(!darkMode);
+
+  useEffect(()=>{
+    localStorage.setItem("darkMode", JSON.stringify(darkMode));
+
+    if(darkMode){
+      document.documentElement.classList.add('dark');
+    } else{
+      document.documentElement.classList.remove('dark');
+    }
+  },[darkMode]);
   return (
     <div>
-      <nav className="bg-slate-900 sticky w-full z-20 top-0 start-0 border-b border-default">
+      <nav className="bg-slate-900 sticky w-full z-20 top-0 start-0 border-default">
         <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
           <a
             href="https://flowbite.com/"
@@ -50,11 +63,12 @@ function Header() {
               id="theme-toggle"
               data-tooltip-target="tooltip-toggle"
               type="button"
-              className="inline-flex hover:text-heading items-center justify-center text-body w-10 h-10 hover:bg-neutral-secondary-soft focus:outline-none rounded-xl text-sm p-2.5 bg-white me-3 hover:bg-primary-800 hover:text-white cursor-pointer"
+              className="inline-flex hover:text-heading items-center justify-center text-body w-10 h-10 hover:bg-neutral-secondary-soft focus:outline-none rounded-xl text-sm p-2.5 bg-white me-3 hover:bg-primary-800 hover:text-white cursor-pointer "
+              onClick={handleDarkModeToggle}
             >
               <svg
                 id="theme-toggle-dark-icon"
-                class="hidden w-5 h-5"
+                className={`w-5 h-5  ${!darkMode ? '' : 'hidden'}`}
                 aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -72,7 +86,7 @@ function Header() {
               </svg>
               <svg
                 id="theme-toggle-light-icon"
-                class="w-5 h-5"
+                className={`w-5 h-5  ${darkMode ? '' : 'hidden'}`}
                 aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -88,7 +102,9 @@ function Header() {
                   d="M12 5V3m0 18v-2M7.05 7.05 5.636 5.636m12.728 12.728L16.95 16.95M5 12H3m18 0h-2M7.05 16.95l-1.414 1.414M18.364 5.636 16.95 7.05M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"
                 ></path>
               </svg>
-              <span class="sr-only">Toggle dark mode</span>
+              
+             
+              <span className="sr-only">Toggle dark mode</span>
             </button>
             <div className="relative hidden md:block">
               <div className="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
