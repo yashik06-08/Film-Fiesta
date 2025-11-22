@@ -5,7 +5,7 @@ function Header() {
   const handleToggle = () => setShow(!show);
   return (
     <div>
-      <nav className="bg-slate-900 fixed w-full z-20 top-0 start-0 border-b border-default">
+      <nav className="bg-slate-900 sticky w-full z-20 top-0 start-0 border-b border-default">
         <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
           <a
             href="https://flowbite.com/"
@@ -50,7 +50,7 @@ function Header() {
               id="theme-toggle"
               data-tooltip-target="tooltip-toggle"
               type="button"
-              class="inline-flex hover:text-heading items-center justify-center text-body w-10 h-10 hover:bg-neutral-secondary-soft focus:outline-none rounded-xl text-sm p-2.5 bg-white me-3 hover:bg-primary-800 hover:text-white cursor-pointer"
+              className="inline-flex hover:text-heading items-center justify-center text-body w-10 h-10 hover:bg-neutral-secondary-soft focus:outline-none rounded-xl text-sm p-2.5 bg-white me-3 hover:bg-primary-800 hover:text-white cursor-pointer"
             >
               <svg
                 id="theme-toggle-dark-icon"
