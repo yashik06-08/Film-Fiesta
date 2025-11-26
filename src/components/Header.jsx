@@ -17,6 +17,9 @@ function Header() {
       document.documentElement.classList.remove('dark');
     }
   },[darkMode]);
+
+  const activeMenuItemClasses= "block py-2 px-3 focus: text-primary-950  rounded md:p-0  focus:outline-none hover:text-primary-950 text-primary-800"
+  const inactiveMenuItemClasses ="block py-2 px-3 text-white rounded md:p-0  focus:text-primary-800 focus:outline-none hover:text-primary-800"
   return (
     <div>
       <nav className="bg-slate-900 sticky w-full z-20 top-0 start-0 border-default">
@@ -196,7 +199,7 @@ function Header() {
               <li>
                 <NavLink
                   to="/"
-                  className="block py-2 px-3 text-white rounded md:p-0  focus:text-primary-800 focus:outline-none hover:text-primary-800"
+                  className={({isActive}) => isActive ? activeMenuItemClasses :inactiveMenuItemClasses}
                   aria-current="page"
                 >
                   Home
@@ -205,7 +208,7 @@ function Header() {
               <li>
                 <NavLink
                   to="/popular"
-                  className="block py-2 px-3 text-white rounded md:p-0 focus:text-primary-800 focus:outline-none hover:text-primary-800"
+                  className={({isActive}) => isActive ? activeMenuItemClasses :inactiveMenuItemClasses}
                 >
                   Popular
                 </NavLink>
@@ -213,7 +216,7 @@ function Header() {
               <li>
                 <NavLink
                   to="/top-rated"
-                  className="block py-2 px-3 text-white rounded md:p-0 focus:text-primary-800 focus:outline-none hover:text-primary-800"
+                  className={({isActive}) => isActive ? activeMenuItemClasses :inactiveMenuItemClasses}
                 >
                   Top Rated
                 </NavLink>
@@ -221,7 +224,7 @@ function Header() {
               <li>
                 <NavLink
                   to="/upcoming"
-                  className="block py-2 px-3 text-white rounded md:p-0  focus:text-primary-800 focus:outline-none hover:text-primary-800"
+                  className={({isActive}) => isActive ? activeMenuItemClasses :inactiveMenuItemClasses}
                 >
                   Upcoming
                 </NavLink>
