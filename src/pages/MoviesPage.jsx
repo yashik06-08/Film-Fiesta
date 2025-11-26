@@ -1,6 +1,14 @@
 import React from 'react'
-import { MovieCard } from '../components'
-import {useFetch} from '../hooks'
+import { MovieCard, Skeleton } from '../components'
+import {useFetch} from '../hooks';
+
+function createSkeletons(nums=3){
+  const skeletons =[];
+  for(let i=0;i<nums;i++){
+    skeletons.push(<Skeleton />);
+  }
+  return skeletons;
+}
 function MoviesPage() {
   const BASE_URL = import.meta.env.VITE_TMDB_BASE_URL;
   const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
@@ -8,6 +16,9 @@ function MoviesPage() {
   console.log(data)
   return (
     <div className='container flex flex-wrap justify-content-center max-sm:flex-col'>
+      {
+        isLoading && createSkeletons(8)
+      }
       {
         data && data.results.map(movie => <MovieCard key= {movie.id} movie={movie} />)
       }
