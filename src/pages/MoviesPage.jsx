@@ -5,14 +5,14 @@ import {useFetch} from '../hooks';
 function createSkeletons(nums=3){
   const skeletons =[];
   for(let i=0;i<nums;i++){
-    skeletons.push(<Skeleton />);
+    skeletons.push(<Skeleton  key={i}/>);
   }
   return skeletons;
 }
-function MoviesPage() {
+function MoviesPage({partUrl}) {
   const BASE_URL = import.meta.env.VITE_TMDB_BASE_URL;
   const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
-  const {data,error, isLoading,setUrl} = useFetch(`${BASE_URL}/movie/now_playing?page=1&api_key=${API_KEY}`)
+  const {data,error, isLoading,setUrl} = useFetch(`${BASE_URL}/movie/${partUrl}?page=1&api_key=${API_KEY}`)
   console.log(data)
   return (
     <div className='container flex flex-wrap justify-content-center max-sm:flex-col'>

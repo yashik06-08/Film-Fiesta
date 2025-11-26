@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Logo from "../assets/logo.png";
+import { NavLink } from "react-router-dom";
 function Header() {
   const [show, setShow] = useState(false);
   const handleToggle = () => setShow(!show);
@@ -193,37 +194,37 @@ function Header() {
             </div>
             <ul className="font-medium flex flex-col p-4 md:p-0 mt-4 border border-default rounded-base  md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0">
               <li>
-                <a
-                  href="#"
+                <NavLink
+                  to="/"
                   className="block py-2 px-3 text-white rounded md:p-0  focus:text-primary-800 focus:outline-none hover:text-primary-800"
                   aria-current="page"
                 >
                   Home
-                </a>
+                </NavLink>
               </li>
               <li>
-                <a
-                  href="#"
+                <NavLink
+                  to="/popular"
                   className="block py-2 px-3 text-white rounded md:p-0 focus:text-primary-800 focus:outline-none hover:text-primary-800"
                 >
                   Popular
-                </a>
+                </NavLink>
               </li>
               <li>
-                <a
-                  href="#"
+                <NavLink
+                  to="/top-rated"
                   className="block py-2 px-3 text-white rounded md:p-0 focus:text-primary-800 focus:outline-none hover:text-primary-800"
                 >
                   Top Rated
-                </a>
+                </NavLink>
               </li>
               <li>
-                <a
-                  href="#"
+                <NavLink
+                  to="/upcoming"
                   className="block py-2 px-3 text-white rounded md:p-0  focus:text-primary-800 focus:outline-none hover:text-primary-800"
                 >
                   Upcoming
-                </a>
+                </NavLink>
               </li>
             </ul>
           </div>
