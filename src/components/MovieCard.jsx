@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 function MovieCard({ movie }) {
   const movieDescription =
@@ -7,22 +8,21 @@ function MovieCard({ movie }) {
       : movie.overview;
   return (
     <div className="dark:bg-slate-900 sm:w-[23%] max-sm:w-[80%] rounded-base shadow-lg me-4 mb-4 max-sm:mx-auto ">
-      <a href="#">
+     <Link to={`/movies/${movie.id}`} >
         <img
           className="rounded-t-lg"
           src={`https://image.tmdb.org/t/p/w500/${movie.poster_path}`}
           alt=""
         />
-      </a>
+      </Link>
       <div className="p-6">
-        <a href="#">
+        <Link to={`/movies/${movie.id}`}>
           <h5 className="mt-6 mb-2 text-2xl font-semibold tracking-tight text-heading capitalize dark:text-white">
             {movie.title}
           </h5>
-        </a>
+        </Link>
         <p className="mb-6 text-body dark:text-white">{movieDescription}</p>
-        <a
-          href="#"
+        <Link to={`/movies/${movie.id}`}
           className="inline-flex items-center text-body  box-border border  hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none bg-primary-800 text-white hover:bg-primary-950 hover:text-primary-100 capitalize"
         >
           Read more
@@ -43,7 +43,7 @@ function MovieCard({ movie }) {
               d="M19 12H5m14 0-4 4m4-4-4-4"
             />
           </svg>
-        </a>
+        </Link>
       </div>
     </div>
   );
