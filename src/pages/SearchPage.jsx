@@ -35,9 +35,7 @@ function SearchPage() {
       {data && data.results.length === 0 && (
         <p className="block">No Movies found!</p>
       )}
-      <div
-        className="container flex flex-wrap justify-center max-sm:flex-col"
-      >
+      <div className="container flex flex-wrap justify-center max-sm:flex-col">
         {isLoading && createSkeletons(8)}
 
         {data &&
