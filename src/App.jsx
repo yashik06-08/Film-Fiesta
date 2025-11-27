@@ -1,6 +1,6 @@
 import { Footer, Header } from "./components"
 import { AppRoutes } from "./routes"
-import Skeleton from "./components/Skeleton"
+
 import './App.css'
 function App() {
 
