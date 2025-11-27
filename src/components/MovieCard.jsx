@@ -11,7 +11,7 @@ function MovieCard({ movie }) {
      <Link to={`/movies/${movie.id}`} >
         <img
           className="rounded-t-lg"
-          src={`https://image.tmdb.org/t/p/w500/${movie.poster_path}`}
+          src={movie.poster_path ? `https://image.tmdb.org/t/p/w500/${movie.poster_path}` : 'https://placehold.co/291x437?text=No+Image'}
           alt=""
         />
       </Link>
