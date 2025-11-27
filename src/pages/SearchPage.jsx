@@ -28,7 +28,7 @@ function SearchPage() {
   return (
     <>
       {data && (
-        <h1 className="text-3xl mt-4 pl-4">
+        <h1 className="text-3xl pt-4 pl-4 dark:text-white">
           Search Results for: <strong>{query}</strong>
         </h1>
       )}
