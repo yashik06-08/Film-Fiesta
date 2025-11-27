@@ -2,13 +2,7 @@ import React from 'react'
 import { MovieCard, Skeleton } from '../components'
 import {useDynamicTitle, useFetch} from '../hooks';
 
-function createSkeletons(nums=3){
-  const skeletons =[];
-  for(let i=0;i<nums;i++){
-    skeletons.push(<Skeleton  key={i}/>);
-  }
-  return skeletons;
-}
+import { createSkeletons } from '../utils';
 const urlTitleMap = {
   now_playing: "Now Playing | FilmFiesta",
   popular: "Popular | FilmFiesta",

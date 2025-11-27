@@ -1,25 +1,39 @@
 import React, { useEffect, useState } from "react";
 import Logo from "../assets/logo.png";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 function Header() {
   const [show, setShow] = useState(false);
   const handleToggle = () => setShow(!show);
 
-  const [darkMode, setDarkMode] = useState(JSON.parse(localStorage.getItem("darkMode")) || false);
+  const [search, setSearch] = useState('');
+  const navigate = useNavigate();
+  function handleChangeSearch(evt) {
+    setSearch(evt.target.value);
+  }
+
+  function handleSubmit(evt) {
+    evt.preventDefault();
+    navigate(`/movies/search?q=${search}`);
+  }
+  const [darkMode, setDarkMode] = useState(
+    JSON.parse(localStorage.getItem("darkMode")) || false
+  );
   const handleDarkModeToggle = () => setDarkMode(!darkMode);
 
-  useEffect(()=>{
+  useEffect(() => {
     localStorage.setItem("darkMode", JSON.stringify(darkMode));
 
-    if(darkMode){
-      document.documentElement.classList.add('dark');
-    } else{
-      document.documentElement.classList.remove('dark');
+    if (darkMode) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
     }
-  },[darkMode]);
+  }, [darkMode]);
 
-  const activeMenuItemClasses= "block py-2 px-3 focus: text-primary-950  rounded md:p-0  focus:outline-none hover:text-primary-950 text-primary-800"
-  const inactiveMenuItemClasses ="block py-2 px-3 text-white rounded md:p-0  focus:text-primary-800 focus:outline-none hover:text-primary-800"
+  const activeMenuItemClasses =
+    "block py-2 px-3 focus: text-primary-950  rounded md:p-0  focus:outline-none hover:text-primary-950 text-primary-800";
+  const inactiveMenuItemClasses =
+    "block py-2 px-3 text-white rounded md:p-0  focus:text-primary-800 focus:outline-none hover:text-primary-800";
   return (
     <div>
       <nav className="bg-slate-900 sticky w-full z-20 top-0 start-0 border-default">
@@ -72,7 +86,7 @@ function Header() {
             >
               <svg
                 id="theme-toggle-dark-icon"
-                className={`w-5 h-5  ${!darkMode ? '' : 'hidden'}`}
+                className={`w-5 h-5  ${!darkMode ? "" : "hidden"}`}
                 aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -90,7 +104,7 @@ function Header() {
               </svg>
               <svg
                 id="theme-toggle-light-icon"
-                className={`w-5 h-5  ${darkMode ? '' : 'hidden'}`}
+                className={`w-5 h-5  ${darkMode ? "" : "hidden"}`}
                 aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -106,8 +120,7 @@ function Header() {
                   d="M12 5V3m0 18v-2M7.05 7.05 5.636 5.636m12.728 12.728L16.95 16.95M5 12H3m18 0h-2M7.05 16.95l-1.414 1.414M18.364 5.636 16.95 7.05M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"
                 ></path>
               </svg>
-              
-             
+
               <span className="sr-only">Toggle dark mode</span>
             </button>
             <div className="relative hidden md:block">
@@ -129,12 +142,16 @@ function Header() {
                   />
                 </svg>
               </div>
+              <form onSubmit={handleSubmit} >
               <input
                 type="text"
                 id="input-group-1"
                 className="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-2.5 py-2 shadow-xs placeholder:text-body"
                 placeholder="Search"
+                value={search}
+                onChange={handleChangeSearch}
               />
+              </form>
             </div>
             <button
               data-collapse-toggle="navbar-search"
@@ -188,18 +205,24 @@ function Header() {
                   />
                 </svg>
               </div>
+              <form onSubmit={handleSubmit}>
               <input
                 type="text"
                 id="input-group-1"
                 className="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-2.5 py-2 shadow-xs placeholder:text-body"
                 placeholder="Search"
+                value={search}
+                onChange={handleChangeSearch}
               />
+              </form>
             </div>
             <ul className="font-medium flex flex-col p-4 md:p-0 mt-4 border border-default rounded-base  md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0">
               <li>
                 <NavLink
                   to="/"
-                  className={({isActive}) => isActive ? activeMenuItemClasses :inactiveMenuItemClasses}
+                  className={({ isActive }) =>
+                    isActive ? activeMenuItemClasses : inactiveMenuItemClasses
+                  }
                   aria-current="page"
                 >
                   Home
@@ -208,7 +231,9 @@ function Header() {
               <li>
                 <NavLink
                   to="/popular"
-                  className={({isActive}) => isActive ? activeMenuItemClasses :inactiveMenuItemClasses}
+                  className={({ isActive }) =>
+                    isActive ? activeMenuItemClasses : inactiveMenuItemClasses
+                  }
                 >
                   Popular
                 </NavLink>
@@ -216,7 +241,9 @@ function Header() {
               <li>
                 <NavLink
                   to="/top-rated"
-                  className={({isActive}) => isActive ? activeMenuItemClasses :inactiveMenuItemClasses}
+                  className={({ isActive }) =>
+                    isActive ? activeMenuItemClasses : inactiveMenuItemClasses
+                  }
                 >
                   Top Rated
                 </NavLink>
@@ -224,7 +251,9 @@ function Header() {
               <li>
                 <NavLink
                   to="/upcoming"
-                  className={({isActive}) => isActive ? activeMenuItemClasses :inactiveMenuItemClasses}
+                  className={({ isActive }) =>
+                    isActive ? activeMenuItemClasses : inactiveMenuItemClasses
+                  }
                 >
                   Upcoming
                 </NavLink>
