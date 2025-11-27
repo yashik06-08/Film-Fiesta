@@ -1,6 +1,7 @@
 import React from "react";
-import { useFetch } from "../hooks";
+import { useDynamicTitle, useFetch } from "../hooks";
 import { useParams } from "react-router-dom";
+import { useEffect } from "react";
 
 function MovieDetailPageSekeleton() {
   return (
@@ -47,6 +48,8 @@ function MovieDetailPage() {
   const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
   const URL = `${BASE_URL}/movie/${params.id}?api_key=${API_KEY}`;
   const { data: movie, isLoading } = useFetch(URL);
+
+  useDynamicTitle(`Movie Detail Page!`);
   return (
     <div>
       {isLoading && <MovieDetailPageSekeleton />}
