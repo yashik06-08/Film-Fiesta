@@ -1,16 +1,41 @@
-# React + Vite
+# Film Fiesta 
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Film Fiesta is a movie discovery web application that allows users to explore movies, view details, and browse trending content through a modern and responsive interface.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+* Browse popular and trending movies
+* Search movies by title
+* View detailed movie information
+* Responsive user interface
+* Dynamic movie data using API
 
-## React Compiler
+## Technologies Used
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* HTML
+* CSS
+* JavaScript
+* Movie API (TMDB or similar)
 
-## Expanding the ESLint configuration
+## Setup Instructions
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Clone the repository
+2. Install dependencies
+
+npm install
+
+3. Create a `.env` file and add your API key
+4. Run the application
+
+npm start
+
+## Project Structure
+
+* Components for movie cards and UI
+* API service for fetching movie data
+* Responsive layout for different screen sizes
+
+## API Used
+
+* TMDB API
+https://www.themoviedb.org/documentation/ap

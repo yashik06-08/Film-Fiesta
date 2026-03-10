@@ -7,7 +7,7 @@ function MovieCard({ movie }) {
       ? `${movie.overview.substr(0, 150)}..`
       : movie.overview;
   return (
-    <div className="dark:bg-slate-900 sm:w-[23%] max-sm:w-[80%] rounded-base shadow-lg me-4 mb-4 max-sm:mx-auto ">
+    <div className="dark:bg-slate-900 sm:w-[23%]  border border-default rounded-t-lg shadow-xl me-4 mb-4 max-sm:mx-auto ">
      <Link to={`/movies/${movie.id}`} >
         <img
           className="rounded-t-lg"

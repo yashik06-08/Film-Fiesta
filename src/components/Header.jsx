@@ -36,7 +36,7 @@ function Header() {
     "block py-2 px-3 text-white rounded md:p-0  focus:text-primary-800 focus:outline-none hover:text-primary-800";
   return (
     <div>
-      <nav className="bg-slate-900 sticky w-full z-20 top-0 start-0 border-default">
+      <nav className="bg-slate-900 sticky fixed w-full z-20 top-0 start-0 border-default">
         <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
           <a
             href="https://flowbite.com/"

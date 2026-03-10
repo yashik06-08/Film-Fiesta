@@ -42,7 +42,7 @@ function useFetch(initialUrl) {
       }, [url]) ;
 
       useEffect(()=>{
-        console.log("Effect in Action....");
+     ;
         fetchData();
 
         return() => {
